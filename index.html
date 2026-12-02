@@ -1,0 +1,900 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>X PAGE</title>
+<meta name="description" content="A X PAGE cria sites profissionais para empresas que querem fortalecer sua presença online: sites institucionais, landing pages e sites para lojas e negócios locais.">
+<meta name="theme-color" content="#05070d">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+[hidden] { display: none !important; }
+/* Layout: cabeçalho fixo; hero em duas colunas (texto + janela de site); seções em grade;
+   portfólio em molduras de navegador, cada demo com sua própria identidade. */
+:root {
+  --bg: #05070d;
+  --bg-2: #080c17;
+  --surface: #0b1121;
+  --surface-2: #101a33;
+  --line: rgba(120, 150, 255, .14);
+  --line-hi: rgba(140, 168, 255, .34);
+  --fg: #f4f6fb;
+  --muted: #9aa6bd;
+  --blue: #1f4bff;
+  --blue-hi: #5b84ff;
+  --f-display: 'Archivo', 'Arial Narrow', system-ui, sans-serif;
+  --f-body: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --ease: cubic-bezier(.2, .7, .2, 1);
+  --header-h: 68px;
+  --gutter: clamp(16px, 4vw, 40px);
+  color-scheme: dark;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: calc(var(--header-h) + env(safe-area-inset-top, 0px) + 12px); }
+body {
+  margin: 0; background: var(--bg); color: var(--fg);
+  font: 400 1rem/1.65 var(--f-body); -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility;
+}
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 30; background: var(--bg); }
+img, svg { max-width: 100%; }
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--blue-hi); outline-offset: 3px; border-radius: 4px; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.skip { position: absolute; left: 16px; top: -60px; z-index: 50; background: var(--blue); color: #fff; padding: .6rem 1rem; border-radius: 8px; text-decoration: none; font-weight: 600; transition: top .2s; }
+.skip:focus { top: calc(env(safe-area-inset-top, 0px) + 8px); }
+.ico { width: 1.15em; height: 1.15em; flex: none; }
+
+.wrap {
+  width: 100%; max-width: 1240px; margin-inline: auto;
+  padding-left: max(var(--gutter), env(safe-area-inset-left, 0px));
+  padding-right: max(var(--gutter), env(safe-area-inset-right, 0px));
+}
+
+/* ---------- Cabeçalho ---------- */
+.site-header {
+  position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20;
+  background: rgba(5, 7, 13, .88); -webkit-backdrop-filter: saturate(140%) blur(12px); backdrop-filter: saturate(140%) blur(12px);
+  border-bottom: 1px solid transparent; transition: border-color .3s;
+}
+.site-header.scrolled { border-bottom-color: var(--line); }
+.bar { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 1rem; height: var(--header-h); }
+.brand { display: inline-flex; align-items: center; gap: .7rem; color: var(--fg); text-decoration: none; font: 800 1.15rem var(--f-display); letter-spacing: .1em; }
+.brand svg { width: 36px; height: 36px; display: block; transition: transform .4s var(--ease); }
+.brand:hover svg { transform: rotate(90deg); }
+.nav { display: flex; align-items: center; gap: .3rem; }
+.nav a:not(.btn) {
+  position: relative; color: var(--muted); text-decoration: none; font-weight: 500; font-size: .95rem;
+  padding: .55rem .85rem; transition: color .25s;
+}
+.nav a:not(.btn)::after {
+  content: ""; position: absolute; left: .85rem; right: .85rem; bottom: .25rem; height: 2px; background: var(--blue-hi);
+  transform: scaleX(0); transform-origin: left; transition: transform .35s var(--ease);
+}
+.nav a:not(.btn):hover, .nav a[aria-current="true"] { color: var(--fg); }
+.nav a:not(.btn):hover::after, .nav a[aria-current="true"]::after { transform: scaleX(1); }
+.nav .btn { margin-left: .6rem; }
+.menu-btn {
+  display: none; width: 44px; height: 44px; border-radius: 10px; border: 1px solid var(--line-hi); background: transparent; color: var(--fg);
+  align-items: center; justify-content: center; cursor: pointer; transition: border-color .25s, background .25s;
+}
+.menu-btn:hover { background: rgba(31, 75, 255, .12); }
+.menu-btn span { display: block; width: 18px; height: 2px; background: currentColor; border-radius: 2px; position: relative; transition: background .2s; }
+.menu-btn span::before, .menu-btn span::after { content: ""; position: absolute; left: 0; width: 18px; height: 2px; background: currentColor; border-radius: 2px; transition: transform .3s var(--ease); }
+.menu-btn span::before { top: -6px; }
+.menu-btn span::after { top: 6px; }
+.menu-btn[aria-expanded="true"] span { background: transparent; }
+.menu-btn[aria-expanded="true"] span::before { transform: translateY(6px) rotate(45deg); }
+.menu-btn[aria-expanded="true"] span::after { transform: translateY(-6px) rotate(-45deg); }
+
+/* ---------- Botões ---------- */
+.btn {
+  position: relative; display: inline-flex; align-items: center; justify-content: center; gap: .6rem; min-height: 48px; padding: 0 1.4rem;
+  border-radius: 10px; border: 1px solid transparent; font: 600 .95rem var(--f-body); text-decoration: none; cursor: pointer; color: var(--fg);
+  transition: transform .25s var(--ease), background .25s, border-color .25s, box-shadow .3s;
+}
+.btn .ico { transition: transform .3s var(--ease); }
+.btn:hover .arrow { transform: translateX(3px); }
+.btn-primary { background: var(--blue); color: #fff; }
+.btn-primary:hover { background: #2f5bff; transform: translateY(-1px); box-shadow: 0 10px 28px -10px rgba(31, 75, 255, .9); }
+.btn-primary:active { transform: translateY(0); }
+.btn-ghost { border-color: var(--line-hi); background: transparent; }
+.btn-ghost:hover { border-color: var(--blue-hi); background: rgba(31, 75, 255, .1); transform: translateY(-1px); }
+.btn-sm { min-height: 40px; padding: 0 1.1rem; font-size: .9rem; }
+.btn-ig::after, .btn-quote::after { content: ""; position: absolute; inset: 0; border-radius: inherit; opacity: 0; pointer-events: none; }
+.btn-ig.pulse::after, .btn-quote.pulse::after { animation: ring .7s ease-out; }
+.btn-quote { gap: .7rem; padding: 0 1.6rem; box-shadow: 0 0 0 1px rgba(91, 132, 255, .4), 0 12px 32px -14px rgba(31, 75, 255, .9); }
+.btn-quote::before { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; background: linear-gradient(105deg, transparent 35%, rgba(255, 255, 255, .26) 50%, transparent 65%) 160% 0 / 250% 100% no-repeat; transition: background-position .8s var(--ease); }
+.btn-quote:hover { box-shadow: 0 0 0 1px rgba(122, 152, 255, .7), 0 16px 38px -12px rgba(31, 75, 255, 1); }
+.btn-quote:hover::before { background-position: -60% 0; }
+.btn-quote:active { transform: scale(.97); transition-duration: .1s; }
+@keyframes ring { 0% { opacity: 1; box-shadow: 0 0 0 0 rgba(91, 132, 255, .75); } 100% { opacity: 0; box-shadow: 0 0 0 16px rgba(91, 132, 255, 0); } }
+
+/* ---------- Tipografia de seção ---------- */
+.eyebrow { display: inline-flex; align-items: center; gap: .65rem; font: 600 .78rem var(--f-body); letter-spacing: .16em; text-transform: uppercase; color: var(--blue-hi); }
+.eyebrow::before { content: ""; width: 22px; height: 2px; background: var(--blue); }
+.section { padding-block: clamp(3.5rem, 8vw, 6.5rem); }
+.section.alt { background: var(--bg-2); border-block: 1px solid var(--line); }
+.section-head { max-width: 46rem; margin-bottom: clamp(2rem, 4vw, 3.2rem); }
+.section-head h2, .about h2, .contact-head h2 { font: 800 clamp(1.9rem, 4vw, 3rem)/1.08 var(--f-display); letter-spacing: -.025em; margin: .9rem 0 1rem; text-wrap: balance; }
+.section-head p { color: var(--muted); font-size: 1.075rem; margin: 0; }
+
+/* ---------- Hero ---------- */
+.hero {
+  position: relative; overflow: hidden; padding-block: clamp(3rem, 8vw, 6.5rem) clamp(3.5rem, 8vw, 6rem);
+  background: radial-gradient(60% 70% at 88% 8%, rgba(31, 75, 255, .26), transparent 70%), var(--bg);
+}
+.hero::before {
+  content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .5;
+  background-image: linear-gradient(var(--line) 1px, transparent 1px), linear-gradient(90deg, var(--line) 1px, transparent 1px);
+  background-size: 64px 64px;
+  -webkit-mask-image: radial-gradient(70% 60% at 72% 30%, #000, transparent); mask-image: radial-gradient(70% 60% at 72% 30%, #000, transparent);
+}
+.hero-grid { position: relative; display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); gap: clamp(2rem, 5vw, 4.5rem); align-items: center; }
+.hero h1 { font: 800 clamp(2.6rem, 6.4vw, 5rem)/1.02 var(--f-display); letter-spacing: -.03em; margin: 1.2rem 0 1.4rem; text-wrap: balance; }
+.hero h1 .dot { color: var(--blue-hi); }
+.lead { font-size: clamp(1.05rem, 1.6vw, 1.25rem); color: var(--muted); max-width: 34rem; margin: 0; }
+.actions { display: flex; flex-wrap: wrap; gap: .9rem; margin-top: 2rem; }
+.hero-points { list-style: none; padding: 0; margin: 2.2rem 0 0; display: flex; flex-wrap: wrap; gap: .6rem 1.6rem; color: var(--muted); font-size: .9rem; }
+.hero-points li { display: flex; align-items: center; gap: .55rem; }
+.hero-points li::before { content: ""; width: 6px; height: 6px; background: var(--blue-hi); border-radius: 1px; }
+
+.mock { border: 1px solid var(--line-hi); border-radius: 16px; overflow: hidden; background: linear-gradient(180deg, var(--surface-2), var(--surface)); box-shadow: 0 40px 80px -30px rgba(31, 75, 255, .45); animation: float 8s ease-in-out infinite; }
+@keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+.frame-bar { display: flex; align-items: center; gap: .5rem; padding: .7rem 1rem; background: var(--surface-2); border-bottom: 1px solid var(--line); }
+.frame-bar i { width: 10px; height: 10px; border-radius: 50%; background: rgba(255, 255, 255, .16); flex: none; }
+.frame-bar span { margin-left: .6rem; font-size: .78rem; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+.mock-body { padding: 18px; display: grid; gap: 16px; }
+.mock-nav { display: flex; align-items: center; gap: 12px; }
+.mock-nav .mark { width: 24px; height: 24px; flex: none; }
+.mock-nav .pill { margin-left: auto; width: 64px; height: 24px; border-radius: 7px; background: var(--blue); }
+.ln { display: block; height: 8px; border-radius: 4px; background: rgba(255, 255, 255, .12); }
+.ln.big { height: 16px; background: rgba(255, 255, 255, .88); }
+.mock-hero { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr); gap: 18px; align-items: center; padding: 22px; border: 1px solid var(--line); border-radius: 12px; background: rgba(255, 255, 255, .03); }
+.mock-copy { display: grid; gap: 10px; }
+.mock-btn { width: 88px; height: 28px; border-radius: 8px; background: var(--blue); margin-top: 6px; }
+.mock-x { width: 100%; height: auto; aspect-ratio: 1; display: block; }
+.mock-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.mock-cards div { height: 72px; border-radius: 10px; border: 1px solid var(--line); background: rgba(255, 255, 255, .03); }
+.mock-cards div:first-child { background: rgba(31, 75, 255, .2); border-color: var(--line-hi); }
+
+/* ---------- Serviços ---------- */
+.cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem; }
+.card {
+  display: flex; flex-direction: column; gap: 1rem; padding: 1.75rem; border: 1px solid var(--line); border-radius: 16px; background: linear-gradient(180deg, var(--surface), var(--bg-2));
+  transition: transform .35s var(--ease), border-color .3s, box-shadow .35s;
+}
+.card:hover { transform: translateY(-4px); border-color: var(--line-hi); box-shadow: 0 24px 50px -28px rgba(31, 75, 255, .65); }
+.icon-tile { width: 50px; height: 50px; border-radius: 12px; display: grid; place-items: center; background: rgba(31, 75, 255, .14); border: 1px solid var(--line-hi); color: var(--blue-hi); transition: background .3s, color .3s; }
+.icon-tile svg { width: 24px; height: 24px; }
+.card:hover .icon-tile { background: var(--blue); color: #fff; }
+.card h3 { font: 700 1.3rem/1.2 var(--f-display); letter-spacing: -.01em; margin: .4rem 0 0; }
+.card p { margin: 0; color: var(--muted); }
+.checklist { list-style: none; margin: .4rem 0 .4rem; padding: 1.1rem 0 0; border-top: 1px solid var(--line); display: grid; gap: .65rem; font-size: .94rem; color: #cfd6e6; }
+.checklist li { display: flex; gap: .7rem; }
+.checklist li::before { content: ""; flex: none; width: 6px; height: 6px; margin-top: .6em; background: var(--blue-hi); border-radius: 1px; }
+.card .more { margin-top: auto; display: inline-flex; align-items: center; gap: .5rem; font-weight: 600; font-size: .92rem; color: var(--blue-hi); text-decoration: none; }
+.card .more:hover .arrow { transform: translateX(4px); }
+
+/* ---------- Portfólio ---------- */
+.demo { display: grid; gap: 1.25rem; }
+.demo + .demo { margin-top: clamp(3rem, 6vw, 5rem); }
+.demo-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 1rem 2rem; }
+.demo-head h3 { font: 800 clamp(1.5rem, 3vw, 2.1rem)/1.1 var(--f-display); letter-spacing: -.02em; margin: .6rem 0 .5rem; }
+.demo-head p { margin: 0; color: var(--muted); max-width: 40rem; }
+.tag { display: inline-flex; align-items: center; gap: .5rem; padding: .4rem .8rem; border: 1px solid var(--line-hi); border-radius: 999px; font-size: .78rem; font-weight: 600; color: var(--blue-hi); background: rgba(31, 75, 255, .1); white-space: nowrap; }
+.frame { container-type: inline-size; border: 1px solid var(--line-hi); border-radius: 16px; overflow: hidden; background: var(--surface); box-shadow: 0 40px 90px -40px rgba(0, 0, 0, .9); transition: border-color .35s, box-shadow .35s; }
+.frame:hover { border-color: rgba(140, 168, 255, .55); box-shadow: 0 40px 90px -40px rgba(31, 75, 255, .5); }
+
+/* Componentes reutilizáveis das demonstrações */
+.site { background: var(--sbg); color: var(--sfg); font-family: var(--sf-body); line-height: 1.6; font-size: 1rem; }
+.s-nav { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .8rem 1rem; padding: 1rem clamp(1rem, 4vw, 3rem); border-bottom: 1px solid var(--sline); }
+.s-logo { display: flex; align-items: center; gap: .65rem; font-family: var(--sf-display); font-weight: 700; font-size: 1.1rem; }
+.s-logo i { width: 30px; height: 30px; border-radius: var(--sr); background: var(--sacc); color: var(--sacc-fg); display: grid; place-items: center; font-style: normal; font-size: .85rem; font-weight: 800; }
+.s-links { display: flex; flex-wrap: wrap; gap: .4rem 1.4rem; color: var(--smut); font-size: .9rem; }
+.s-btn {
+  display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 1.3rem; border: 1px solid transparent; border-radius: var(--sr);
+  background: var(--sacc); color: var(--sacc-fg); font: 600 .92rem var(--sf-body); text-decoration: none; cursor: pointer; transition: transform .25s var(--ease), filter .25s, border-color .25s;
+}
+.s-btn:hover { transform: translateY(-1px); filter: brightness(1.08); }
+.s-btn.ghost { background: transparent; color: var(--sfg); border-color: var(--sline); filter: none; }
+.s-btn.ghost:hover { border-color: var(--sfg); }
+.s-btn.sm { min-height: 38px; padding: 0 1rem; font-size: .85rem; }
+.s-hero { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); gap: 2rem; align-items: center; padding: clamp(2rem, 5vw, 4rem) clamp(1rem, 4vw, 3rem); }
+.s-kicker { font-size: .74rem; font-weight: 600; letter-spacing: .18em; text-transform: uppercase; color: var(--stext); margin: 0; }
+.s-title { font-family: var(--sf-display); font-weight: 800; font-size: clamp(2rem, 7cqi, 3.6rem); line-height: 1.03; margin: .8rem 0 1rem; letter-spacing: -.02em; text-wrap: balance; }
+.s-hero p.s-text { color: var(--smut); max-width: 30rem; margin: 0 0 1.6rem; }
+.s-actions { display: flex; flex-wrap: wrap; gap: .7rem; }
+.s-sec { padding: clamp(2rem, 5vw, 3.5rem) clamp(1rem, 4vw, 3rem); border-top: 1px solid var(--sline); }
+.s-h { font-family: var(--sf-display); font-weight: 700; font-size: clamp(1.4rem, 4.4cqi, 2rem); line-height: 1.15; margin: .5rem 0 1.5rem; }
+.s-cta { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem 2rem; padding: clamp(1.6rem, 4vw, 2.6rem) clamp(1rem, 4vw, 3rem); background: var(--sbg2); border-top: 1px solid var(--sline); }
+.s-cta .s-h { margin: 0; }
+.s-foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .4rem 1rem; padding: 1rem clamp(1rem, 4vw, 3rem); border-top: 1px solid var(--sline); font-size: .78rem; color: var(--smut); }
+
+/* Demo 1: barbearia */
+.site-barber { --sbg: #0e0e10; --sbg2: #17171a; --sfg: #f1ede4; --smut: #a7a398; --sacc: #c9a24d; --sacc-fg: #14110a; --stext: #d6b261; --sline: rgba(241, 237, 228, .13); --sf-display: 'Archivo', 'Arial Narrow', sans-serif; --sf-body: 'Inter', system-ui, sans-serif; --sr: 2px; }
+.site-barber .s-title { text-transform: uppercase; }
+.site-barber .s-logo { text-transform: uppercase; letter-spacing: .08em; }
+.pole-art { position: relative; display: grid; place-items: center; aspect-ratio: 4 / 4.4; max-height: 420px; width: 100%; border: 1px solid var(--sline); background: radial-gradient(circle at 50% 38%, rgba(201, 162, 77, .2), transparent 62%), var(--sbg2); overflow: hidden; }
+.pole { width: 26%; height: 72%; border-radius: 999px; border: 5px solid #2b2b30; background: repeating-linear-gradient(135deg, #c9a24d 0 14px, #f1ede4 14px 28px, #1a1a1d 28px 42px); box-shadow: 0 0 0 1px rgba(241, 237, 228, .12), 0 24px 40px -18px rgba(0, 0, 0, .9); }
+.pole-art::before, .pole-art::after { content: ""; position: absolute; left: 50%; width: 34%; height: 14px; transform: translateX(-50%); background: #c9a24d; border-radius: 3px; }
+.pole-art::before { top: 8%; }
+.pole-art::after { bottom: 8%; }
+.prices { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 3rem; }
+.price { display: flex; align-items: flex-end; gap: .8rem; padding: 1.05rem 0; border-bottom: 1px solid var(--sline); }
+.price b { display: block; font-family: var(--sf-display); font-weight: 700; font-size: 1.02rem; text-transform: uppercase; letter-spacing: .05em; }
+.price small { display: block; color: var(--smut); font-size: .85rem; }
+.price .dots { flex: 1; min-width: 12px; border-bottom: 1px dotted var(--smut); opacity: .5; margin-bottom: .45rem; }
+.price strong { color: var(--sacc); font-family: var(--sf-display); font-size: 1.2rem; white-space: nowrap; }
+.s-note { margin: 1.2rem 0 0; font-size: .8rem; color: var(--smut); }
+
+/* Demo 2: restaurante */
+.site-resto { --sbg: #10241c; --sbg2: #17352a; --sfg: #f4eedd; --smut: #b9c4b4; --sacc: #c8412c; --sacc-fg: #fff; --stext: #f4a085; --sline: rgba(244, 238, 221, .16); --sf-display: 'Cormorant Garamond', Georgia, serif; --sf-body: 'Inter', system-ui, sans-serif; --sr: 6px; }
+.site-resto .s-title { font-weight: 600; font-size: clamp(2.4rem, 9cqi, 4.3rem); line-height: 1; letter-spacing: -.01em; }
+.site-resto .s-h { font-weight: 600; font-size: clamp(1.7rem, 5.4cqi, 2.5rem); }
+.site-resto .s-logo { font-size: 1.4rem; font-weight: 600; letter-spacing: .02em; }
+.dish-art { aspect-ratio: 1; width: 100%; max-width: 420px; margin-inline: auto; border-radius: 50%; overflow: hidden; border: 1px solid var(--sline); box-shadow: 0 30px 60px -30px rgba(0, 0, 0, .8); }
+.dish-art svg, .dish svg { display: block; width: 100%; height: 100%; }
+.dishes { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.2rem; }
+.dish { display: flex; flex-direction: column; background: var(--sbg2); border: 1px solid var(--sline); border-radius: 12px; overflow: hidden; transition: transform .35s var(--ease), border-color .3s; }
+.dish:hover { transform: translateY(-4px); border-color: var(--stext); }
+.dish .pic { aspect-ratio: 1; overflow: hidden; }
+.dish .pic svg { transition: transform .6s var(--ease); }
+.dish:hover .pic svg { transform: scale(1.05); }
+.dish-body { display: grid; gap: .3rem; padding: 1rem 1.1rem 1.2rem; }
+.dish-name { margin: 0; font-family: var(--sf-display); font-size: 1.4rem; font-weight: 600; line-height: 1.15; }
+.dish-desc { margin: 0; color: var(--smut); font-size: .88rem; }
+.dish-price { margin: .4rem 0 0; color: var(--stext); font-weight: 600; font-variant-numeric: tabular-nums; }
+.about-resto { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr); gap: 2rem 3rem; align-items: start; }
+.about-resto p { margin: 0; color: var(--smut); }
+.facts { list-style: none; margin: 0; padding: 0; display: grid; gap: .9rem; }
+.facts li { display: flex; gap: .8rem; padding-bottom: .9rem; border-bottom: 1px solid var(--sline); }
+.facts li::before { content: ""; flex: none; width: 6px; height: 6px; margin-top: .65em; border-radius: 50%; background: var(--stext); }
+
+/* Demo 3: loja de roupas */
+.site-shop { --sbg: #f6f5f2; --sbg2: #ffffff; --sfg: #111111; --smut: #565656; --sacc: #ffd23f; --sacc-fg: #111111; --stext: #7a5c00; --sline: rgba(17, 17, 17, .14); --sf-display: 'Archivo', 'Arial Narrow', sans-serif; --sf-body: 'Inter', system-ui, sans-serif; --sr: 999px; }
+.site-shop .s-btn { background: #111; color: #fff; }
+.site-shop .s-btn.yellow { background: var(--sacc); color: #111; }
+.site-shop .s-btn.ghost { background: transparent; color: #111; border-color: var(--sline); }
+.site-shop .s-btn.ghost:hover { border-color: #111; }
+.site-shop .s-logo { text-transform: uppercase; letter-spacing: .06em; font-weight: 800; }
+.site-shop .s-logo i { background: #111; color: var(--sacc); }
+.s-announce { background: var(--sacc); color: #111; text-align: center; font-size: .74rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; padding: .55rem 1rem; }
+.shop-art { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; gap: .6rem; aspect-ratio: 1; width: 100%; max-height: 440px; }
+.shop-art div { display: grid; place-items: center; border-radius: 18px; overflow: hidden; }
+.shop-art div:first-child { grid-row: span 2; background: var(--sacc); }
+.shop-art div:nth-child(2) { background: #111; }
+.shop-art div:nth-child(3) { background: #e4e2dc; }
+.shop-art svg { width: 72%; height: auto; }
+.chips { display: flex; flex-wrap: wrap; gap: .6rem; margin-bottom: 1.4rem; }
+.chip { min-height: 40px; padding: 0 1.1rem; border-radius: 999px; border: 1px solid var(--sline); background: transparent; color: var(--sfg); font: 600 .88rem var(--sf-body); cursor: pointer; transition: background .25s, color .25s, border-color .25s; }
+.chip:hover { border-color: var(--sfg); }
+.chip[aria-pressed="true"] { background: var(--sfg); color: var(--sbg); border-color: var(--sfg); }
+.products { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.4rem 1.2rem; }
+.product { display: flex; flex-direction: column; gap: .7rem; }
+.product-img { aspect-ratio: 4 / 5; display: grid; place-items: center; border-radius: 14px; background: var(--bgc); overflow: hidden; }
+.product-img svg { width: 62%; height: auto; transition: transform .5s var(--ease); }
+.product:hover .product-img svg { transform: scale(1.07) rotate(-2deg); }
+.product-info { display: flex; justify-content: space-between; align-items: baseline; gap: .6rem; }
+.product-name { margin: 0; font-weight: 600; font-size: .98rem; }
+.product-cat { margin: 0; font-size: .78rem; color: var(--smut); text-transform: uppercase; letter-spacing: .08em; }
+.product-price { font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+/* ---------- Sobre ---------- */
+.about { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(2rem, 6vw, 5rem); align-items: start; }
+.about p { color: var(--muted); font-size: 1.075rem; margin: 0 0 1rem; }
+.pillars { display: grid; gap: 0; border-top: 1px solid var(--line); }
+.pillar { padding: 1.5rem 0; border-bottom: 1px solid var(--line); display: grid; gap: .4rem; transition: padding-left .35s var(--ease); }
+.pillar:hover { padding-left: .6rem; }
+.pillar h3 { margin: 0; font: 700 1.25rem var(--f-display); display: flex; align-items: center; gap: .7rem; }
+.pillar h3::before { content: ""; width: 8px; height: 8px; background: var(--blue); border-radius: 2px; }
+.pillar p { margin: 0; font-size: 1rem; }
+
+/* ---------- Contato ---------- */
+.contact { background: radial-gradient(60% 90% at 15% 0%, rgba(31, 75, 255, .2), transparent 70%), var(--bg-2); border-top: 1px solid var(--line); }
+.contact-head { max-width: 44rem; margin-bottom: clamp(2rem, 4vw, 3rem); }
+.contact-head p { color: var(--muted); font-size: 1.075rem; margin: 0; }
+.contact-grid { display: grid; grid-template-columns: minmax(0, 520px); gap: 1.25rem; }
+.contact-card { display: flex; flex-direction: column; gap: .9rem; padding: 1.75rem; border: 1px solid var(--line-hi); border-radius: 16px; background: rgba(8, 12, 23, .7); transition: transform .35s var(--ease), border-color .3s; }
+.contact-card:hover { transform: translateY(-3px); border-color: var(--blue-hi); }
+.contact-card h3 { margin: .2rem 0 0; font: 700 1.2rem var(--f-display); }
+.contact-card .value { margin: 0; font: 600 1.15rem var(--f-body); word-break: break-word; user-select: all; -webkit-user-select: all; }
+.contact-card p.hint { margin: 0; color: var(--muted); font-size: .95rem; }
+.contact-actions { display: flex; flex-wrap: wrap; gap: .7rem; margin-top: auto; padding-top: .6rem; }
+
+/* ---------- Rodapé ---------- */
+.site-footer { padding-block: 2.2rem calc(2.2rem + 0px); border-top: 1px solid var(--line); background: var(--bg); }
+.foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem 2rem; }
+.foot p { margin: 0; color: var(--muted); font-size: .86rem; }
+.foot-links { display: flex; flex-wrap: wrap; gap: .4rem 1.4rem; font-size: .9rem; }
+.foot-links a { color: var(--muted); text-decoration: none; transition: color .25s; }
+.foot-links a:hover { color: var(--fg); }
+.foot-note { margin-top: 1.2rem; padding-top: 1.2rem; border-top: 1px solid var(--line); }
+
+.toast { position: fixed; left: 50%; bottom: calc(1.25rem + env(safe-area-inset-bottom, 0px)); transform: translate(-50%, 16px); opacity: 0; pointer-events: none; z-index: 40; max-width: calc(100% - 32px); padding: .75rem 1.1rem; border-radius: 10px; background: var(--surface-2); border: 1px solid var(--line-hi); color: var(--fg); font-size: .9rem; transition: opacity .3s, transform .3s var(--ease); }
+.toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+/* ---------- Animação de entrada ---------- */
+.reveal { transition: opacity .7s var(--ease), translate .7s var(--ease), transform .35s var(--ease), border-color .3s, box-shadow .35s, background .3s; transition-delay: var(--d, 0ms), var(--d, 0ms), 0ms, 0ms, 0ms, 0ms; }
+.reveal.pre { opacity: 0; translate: 0 18px; }
+
+/* ---------- Responsivo ---------- */
+@media (max-width: 900px) {
+  .hero-grid, .about { grid-template-columns: minmax(0, 1fr); }
+  .cards { grid-template-columns: minmax(0, 1fr); }
+  .contact-grid { grid-template-columns: minmax(0, 1fr); }
+  .menu-btn { display: inline-flex; }
+  .nav {
+    position: absolute; left: calc(-1 * max(var(--gutter), env(safe-area-inset-left, 0px))); right: calc(-1 * max(var(--gutter), env(safe-area-inset-right, 0px))); top: 100%;
+    flex-direction: column; align-items: stretch; gap: 0; padding: .6rem max(var(--gutter), env(safe-area-inset-right, 0px)) 1.2rem max(var(--gutter), env(safe-area-inset-left, 0px));
+    background: rgba(5, 7, 13, .98); border-bottom: 1px solid var(--line);
+    opacity: 0; visibility: hidden; translate: 0 -8px; transition: opacity .25s, translate .3s var(--ease), visibility .25s;
+  }
+  .nav.open { opacity: 1; visibility: visible; translate: 0 0; }
+  .nav a:not(.btn) { padding: .9rem 0; border-bottom: 1px solid var(--line); font-size: 1.02rem; }
+  .nav a:not(.btn)::after { left: 0; right: auto; width: 28px; bottom: -1px; }
+  .nav .btn { margin: 1rem 0 0; }
+}
+@container (max-width: 780px) {
+  .s-hero, .about-resto { grid-template-columns: minmax(0, 1fr); }
+  .s-hero > .s-art { order: -1; }
+  .prices { grid-template-columns: minmax(0, 1fr); }
+  .dishes { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .s-links { display: none; }
+}
+@container (max-width: 480px) {
+  .dishes { grid-template-columns: minmax(0, 1fr); }
+  .products { gap: 1rem .8rem; }
+  .product-info { flex-direction: column; gap: .1rem; }
+}
+@container (max-width: 640px) {
+  .products { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 520px) {
+  .mock-hero { grid-template-columns: minmax(0, 1fr); }
+  .mock-x { max-width: 120px; }
+  .actions .btn { flex: 1 1 100%; }
+  .card, .contact-card { padding: 1.4rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .reveal.pre { opacity: 1; translate: none; }
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="logo" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#1f4bff"/><path d="M20 20 44 44M44 20 20 44" stroke="#ffffff" stroke-width="7" stroke-linecap="square" fill="none"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-insta" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.2" cy="6.8" r="1.2" fill="currentColor"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="m4 7.5 8 6 8-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 20l1.3-4.2A8 8 0 1 1 8.4 19L4 20Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M9.2 8.8c.2 2.6 2.4 4.8 5 5l1.2-1.2-1.8-1-.8.7a3.6 3.6 0 0 1-1.8-1.8l.7-.8-1-1.8-1.5 1Z" fill="currentColor"/></symbol>
+    <symbol id="i-copy"viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5 15V6.5A2.5 2.5 0 0 1 7.5 4H15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+
+    <symbol id="g-tee" viewBox="0 0 120 120"><path d="M38 20 22 28 8 52l18 8 8-10v50h52V50l8 10 18-8-14-24-16-8c-4 8-12 12-22 12s-18-4-22-12Z" fill="currentColor"/><path d="M44 20c4 8 10 11 16 11s12-3 16-11" fill="none" stroke="rgba(128,128,128,.55)" stroke-width="3"/></symbol>
+    <symbol id="g-jacket" viewBox="0 0 120 120"><path d="M40 16 18 26 10 94l16 2 8-44v52h52V52l8 44 16-2-8-68-22-10c-4 8-12 12-20 12s-16-4-20-12Z" fill="currentColor"/><path d="M60 28v76" stroke="rgba(128,128,128,.6)" stroke-width="3" fill="none"/></symbol>
+    <symbol id="g-dress" viewBox="0 0 120 120"><path d="M42 12 36 40l6 12-12 56c16 8 52 8 68 0L84 52l6-12-6-28H78c-2 10-8 16-18 16s-16-6-18-16Z" fill="currentColor"/><path d="M42 52h42" stroke="rgba(128,128,128,.6)" stroke-width="3" fill="none"/></symbol>
+    <symbol id="g-jeans" viewBox="0 0 120 120"><path d="M36 12h48l6 98H66L60 50l-6 60H30Z" fill="currentColor"/><path d="M36 24h48M60 24v26" stroke="rgba(160,160,160,.6)" stroke-width="3" fill="none"/></symbol>
+    <symbol id="g-shoe" viewBox="0 0 120 120"><path d="M10 82c0-12 8-20 20-22l14-10c6 8 14 12 24 12l20 4c14 3 22 8 22 16v8H10Z" fill="currentColor"/><rect x="10" y="84" width="100" height="8" rx="3" fill="rgba(255,255,255,.8)"/><path d="M50 56l6 6M58 60l6 6" stroke="rgba(255,255,255,.65)" stroke-width="3" stroke-linecap="round" fill="none"/></symbol>
+    <symbol id="g-bag" viewBox="0 0 120 120"><path d="M26 44h68l6 58H20Z" fill="currentColor"/><path d="M42 44c0-26 36-26 36 0" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round"/><path d="M52 62h16" stroke="rgba(255,255,255,.6)" stroke-width="4" stroke-linecap="round" fill="none"/></symbol>
+
+    <symbol id="d-pasta" viewBox="0 0 200 200">
+      <rect width="200" height="200" fill="#0b1913"/><circle cx="100" cy="100" r="88" fill="#efe9da"/><circle cx="100" cy="100" r="68" fill="#f8f4ea" stroke="#d9d1bc" stroke-width="2"/>
+      <g fill="none" stroke="#e3b85a" stroke-width="7" stroke-linecap="round">
+        <circle cx="100" cy="100" r="44" stroke-dasharray="46 9"/>
+        <circle cx="100" cy="100" r="35" stroke-dasharray="38 8" transform="rotate(40 100 100)"/>
+        <circle cx="100" cy="100" r="26" stroke-dasharray="30 7" transform="rotate(90 100 100)"/>
+        <circle cx="100" cy="100" r="17" stroke-dasharray="20 6"/>
+      </g>
+      <circle cx="100" cy="98" r="15" fill="#c4301c"/>
+      <g fill="#3f8a3f"><ellipse cx="93" cy="92" rx="9" ry="4.5" transform="rotate(-35 93 92)"/><ellipse cx="108" cy="94" rx="9" ry="4.5" transform="rotate(30 108 94)"/><ellipse cx="101" cy="85" rx="8" ry="4" transform="rotate(90 101 85)"/></g>
+    </symbol>
+    <symbol id="d-steak" viewBox="0 0 200 200">
+      <defs><clipPath id="steak-clip"><ellipse cx="88" cy="104" rx="40" ry="27" transform="rotate(-18 88 104)"/></clipPath></defs>
+      <rect width="200" height="200" fill="#0b1913"/><circle cx="100" cy="100" r="88" fill="#efe9da"/><circle cx="100" cy="100" r="68" fill="#f8f4ea" stroke="#d9d1bc" stroke-width="2"/>
+      <ellipse cx="88" cy="104" rx="40" ry="27" transform="rotate(-18 88 104)" fill="#7a3f24"/>
+      <g clip-path="url(#steak-clip)" stroke="#3c1d0f" stroke-width="4" stroke-linecap="round" fill="none"><path d="M54 84l54 42M66 76l54 42M48 100l54 42M78 70l54 42"/></g>
+      <g fill="#3d8a45"><circle cx="140" cy="84" r="10"/><circle cx="151" cy="95" r="9"/><circle cx="138" cy="100" r="9"/></g>
+      <g fill="#f08a2c"><circle cx="132" cy="130" r="9"/><circle cx="148" cy="123" r="8"/></g>
+      <g fill="none" stroke="#fbc681" stroke-width="2"><circle cx="132" cy="130" r="4.5"/><circle cx="148" cy="123" r="4"/></g>
+    </symbol>
+    <symbol id="d-salad" viewBox="0 0 200 200">
+      <rect width="200" height="200" fill="#0b1913"/><circle cx="100" cy="100" r="88" fill="#efe9da"/><circle cx="100" cy="100" r="68" fill="#f8f4ea" stroke="#d9d1bc" stroke-width="2"/>
+      <ellipse cx="100" cy="100" rx="52" ry="24" transform="rotate(20 100 100)" fill="#4f9d4a"/>
+      <ellipse cx="96" cy="98" rx="48" ry="20" transform="rotate(-40 96 98)" fill="#6cb85a"/>
+      <ellipse cx="104" cy="102" rx="46" ry="18" transform="rotate(80 104 102)" fill="#3f8a3f"/>
+      <circle cx="76" cy="84" r="11" fill="#f2a33a"/><circle cx="76" cy="84" r="6.5" fill="none" stroke="#fbd28a" stroke-width="2"/>
+      <circle cx="126" cy="114" r="11" fill="#f2a33a"/><circle cx="126" cy="114" r="6.5" fill="none" stroke="#fbd28a" stroke-width="2"/>
+      <g fill="#d33a2c"><circle cx="120" cy="80" r="7"/><circle cx="82" cy="124" r="7"/><circle cx="100" cy="64" r="6"/></g>
+      <g fill="#fdf6e3"><circle cx="104" cy="104" r="5"/><circle cx="92" cy="112" r="4"/><circle cx="112" cy="94" r="4"/></g>
+    </symbol>
+    <symbol id="d-tart" viewBox="0 0 200 200">
+      <rect width="200" height="200" fill="#0b1913"/><circle cx="100" cy="100" r="88" fill="#efe9da"/><circle cx="100" cy="100" r="68" fill="#f8f4ea" stroke="#d9d1bc" stroke-width="2"/>
+      <circle cx="100" cy="100" r="48" fill="#4a2617"/><circle cx="100" cy="100" r="38" fill="#5d321d"/>
+      <g fill="#b8153f"><circle cx="132" cy="100" r="7"/><circle cx="123" cy="123" r="7"/><circle cx="100" cy="132" r="7"/><circle cx="77" cy="123" r="7"/><circle cx="68" cy="100" r="7"/><circle cx="77" cy="77" r="7"/><circle cx="100" cy="68" r="7"/><circle cx="123" cy="77" r="7"/></g>
+      <g fill="#ee6b8a"><circle cx="130" cy="97" r="2"/><circle cx="98" cy="65" r="2"/><circle cx="66" cy="97" r="2"/><circle cx="98" cy="129" r="2"/></g>
+      <circle cx="100" cy="100" r="13" fill="#e8d3b0"/><ellipse cx="100" cy="96" rx="9" ry="4" transform="rotate(-25 100 96)" fill="#3f8a3f"/>
+    </symbol>
+  </defs>
+</svg>
+
+<a class="skip" href="#conteudo">Pular para o conteúdo</a>
+
+<header class="site-header" id="topo">
+  <div class="wrap">
+    <div class="bar">
+      <a class="brand" href="#inicio" aria-label="X PAGE, ir para o início">
+        <svg aria-hidden="true"><use href="#logo"/></svg>
+        <span>X PAGE</span>
+      </a>
+      <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="nav" aria-label="Abrir menu"><span></span></button>
+      <nav class="nav" id="nav" aria-label="Navegação principal">
+        <a href="#servicos">Serviços</a>
+        <a href="#portfolio">Portfólio</a>
+        <a href="#sobre">Sobre</a>
+        <a href="#contato">Contato</a>
+        <a class="btn btn-primary btn-sm btn-quote" href="https://wa.me/5512992156355?text=Ol%C3%A1%21%20Vim%20pelo%20site%20da%20X%20PAGE%20e%20gostaria%20de%20solicitar%20um%20or%C3%A7amento." target="_blank" rel="noopener noreferrer">Solicitar orçamento</a>
+      </nav>
+    </div>
+  </div>
+</header>
+
+<div id="top-sentinel" style="position:absolute;top:0;left:0;width:1px;height:8px;pointer-events:none" aria-hidden="true"></div>
+
+<main id="conteudo">
+
+  <!-- Página inicial -->
+  <section class="hero" id="inicio" aria-labelledby="hero-title">
+    <div class="wrap">
+      <div class="hero-grid">
+        <div>
+          <span class="eyebrow">Criação de sites profissionais</span>
+          <h1 id="hero-title">Sua presença digital começa aqui<span class="dot">.</span></h1>
+          <p class="lead">Criamos sites profissionais para empresas que querem fortalecer sua presença online.</p>
+          <div class="actions">
+            <a class="btn btn-primary btn-quote" href="https://wa.me/5512992156355?text=Ol%C3%A1%21%20Vim%20pelo%20site%20da%20X%20PAGE%20e%20gostaria%20de%20solicitar%20um%20or%C3%A7amento." target="_blank" rel="noopener noreferrer"><svg class="ico" aria-hidden="true"><use href="#i-chat"/></svg>Solicitar orçamento <svg class="ico arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+            <a class="btn btn-ghost" href="#servicos">Conheça nossos serviços</a>
+            <a class="btn btn-ghost" href="#contato">Fale conosco</a>
+          </div>
+          <ul class="hero-points">
+            <li>Computador, tablet e celular</li>
+            <li>Design feito para a sua marca</li>
+            <li>Páginas leves e organizadas</li>
+          </ul>
+        </div>
+        <div class="mock" aria-hidden="true">
+          <div class="frame-bar"><i></i><i></i><i></i><span>sua-empresa</span></div>
+          <div class="mock-body">
+            <div class="mock-nav">
+              <svg class="mark"><use href="#logo"/></svg>
+              <span class="ln" style="width:56px"></span><span class="ln" style="width:44px"></span><span class="ln" style="width:52px"></span>
+              <span class="pill"></span>
+            </div>
+            <div class="mock-hero">
+              <div class="mock-copy">
+                <span class="ln big" style="width:94%"></span><span class="ln big" style="width:68%"></span>
+                <span class="ln" style="width:88%"></span><span class="ln" style="width:62%"></span>
+                <span class="mock-btn"></span>
+              </div>
+              <svg class="mock-x"><use href="#logo"/></svg>
+            </div>
+            <div class="mock-cards"><div></div><div></div><div></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Serviços -->
+  <section class="section alt" id="servicos" aria-labelledby="servicos-title">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow">Serviços</span>
+        <h2 id="servicos-title">Cada negócio precisa de um tipo de site.</h2>
+        <p>Trabalhamos com três formatos, escolhidos conforme o objetivo da sua empresa.</p>
+      </div>
+      <div class="cards">
+        <article class="card reveal">
+          <div class="icon-tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M7 13h7M7 16h10"/></svg></div>
+          <h3>Sites institucionais</h3>
+          <p>Apresente sua empresa com clareza. Um site completo com sua história, serviços e diferenciais, em uma estrutura organizada e fácil de navegar.</p>
+          <ul class="checklist">
+            <li>Páginas de apresentação e serviços</li>
+            <li>Identidade visual aplicada ao site</li>
+            <li>Contato direto por botões e links</li>
+          </ul>
+          <a class="more" href="#contato">Falar sobre este serviço <svg class="ico arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        </article>
+        <article class="card reveal" style="--d:90ms">
+          <div class="icon-tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2"/></svg></div>
+          <h3>Landing pages</h3>
+          <p>Uma página focada em um único objetivo: apresentar uma oferta e levar o visitante a entrar em contato. Direta, rápida de ler e sem distrações.</p>
+          <ul class="checklist">
+            <li>Mensagem objetiva e chamada para ação clara</li>
+            <li>Estrutura enxuta, leve e responsiva</li>
+            <li>Ideal para um serviço, produto ou campanha</li>
+          </ul>
+          <a class="more" href="#contato">Falar sobre este serviço <svg class="ico arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        </article>
+        <article class="card reveal" style="--d:180ms">
+          <div class="icon-tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 9 1.6-5h12.8L20 9M4 9v11h16V9M4 9c0 1.7 1.3 3 3 3s3-1.3 3-3c0 1.7 1.3 3 3 3s3-1.3 3-3 1.3 3 3 3M10 20v-5h4v5"/></svg></div>
+          <h3>Sites para lojas e negócios locais</h3>
+          <p>Para quem atende o público da sua região: vitrine de produtos ou serviços, informações essenciais e contato fácil para o cliente chegar até você.</p>
+          <ul class="checklist">
+            <li>Vitrine de produtos ou lista de serviços</li>
+            <li>Informações como horários e endereço</li>
+            <li>Botões de contato e agendamento</li>
+          </ul>
+          <a class="more" href="#contato">Falar sobre este serviço <svg class="ico arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Portfólio -->
+  <section class="section" id="portfolio" aria-labelledby="portfolio-title">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow">Portfólio</span>
+        <h2 id="portfolio-title">Três demonstrações, três identidades.</h2>
+        <p>Projetos ilustrativos criados pela X PAGE para mostrar o nível de acabamento dos nossos sites. Não representam clientes reais, e todos os nomes, preços e produtos são demonstrativos.</p>
+      </div>
+
+      <!-- Projeto 1 -->
+      <article class="demo" aria-labelledby="t-barbearia">
+        <div class="demo-head reveal">
+          <div>
+            <span class="eyebrow">Projeto 1</span>
+            <h3 id="t-barbearia">Barbearia</h3>
+            <p>Visual escuro e sofisticado, com lista de serviços, preços demonstrativos e botão de agendamento.</p>
+          </div>
+          <span class="tag">Demonstração X PAGE</span>
+        </div>
+        <div class="frame reveal">
+          <div class="frame-bar"><i></i><i></i><i></i><span>barbearia-modelo · demonstração</span></div>
+          <div class="site site-barber">
+            <div class="s-nav">
+              <div class="s-logo"><i>BM</i>Barbearia Modelo</div>
+              <div class="s-links"><span>Serviços</span><span>Preços</span><span>Contato</span></div>
+              <button class="s-btn sm" type="button" data-demo>Agendar</button>
+            </div>
+            <div class="s-hero">
+              <div>
+                <p class="s-kicker">Barbearia · Corte e barba</p>
+                <p class="s-title">Estilo com precisão e tradição.</p>
+                <p class="s-text">Cortes clássicos e modernos, barba com toalha quente e atendimento com hora marcada, sem espera.</p>
+                <div class="s-actions">
+                  <button class="s-btn" type="button" data-demo>Agendar horário</button>
+                  <a class="s-btn ghost" href="#barbearia-servicos">Ver serviços</a>
+                </div>
+              </div>
+              <div class="s-art"><div class="pole-art" aria-hidden="true"><div class="pole"></div></div></div>
+            </div>
+            <div class="s-sec" id="barbearia-servicos">
+              <p class="s-kicker">Serviços e preços</p>
+              <p class="s-h">O que fazemos por você</p>
+              <div class="prices">
+                <div class="price"><div><b>Corte masculino</b><small>Tesoura ou máquina, com finalização</small></div><span class="dots"></span><strong>R$ 45</strong></div>
+                <div class="price"><div><b>Barba completa</b><small>Toalha quente e navalha</small></div><span class="dots"></span><strong>R$ 35</strong></div>
+                <div class="price"><div><b>Corte + barba</b><small>O pacote completo</small></div><span class="dots"></span><strong>R$ 70</strong></div>
+                <div class="price"><div><b>Sobrancelha</b><small>Alinhamento na navalha</small></div><span class="dots"></span><strong>R$ 15</strong></div>
+                <div class="price"><div><b>Pigmentação</b><small>Para barba ou cabelo</small></div><span class="dots"></span><strong>R$ 40</strong></div>
+                <div class="price"><div><b>Hidratação</b><small>Cuidado para fios e couro cabeludo</small></div><span class="dots"></span><strong>R$ 30</strong></div>
+              </div>
+              <p class="s-note">Valores demonstrativos, apenas para ilustrar o layout.</p>
+            </div>
+            <div class="s-cta">
+              <p class="s-h">Garanta o seu horário.</p>
+              <button class="s-btn" type="button" data-demo>Agendar horário</button>
+            </div>
+            <div class="s-foot"><span>Barbearia Modelo · Conteúdo ilustrativo criado pela X PAGE</span><span>Seg a sáb · 9h às 19h</span></div>
+          </div>
+        </div>
+      </article>
+
+      <!-- Projeto 2 -->
+      <article class="demo" aria-labelledby="t-restaurante">
+        <div class="demo-head reveal">
+          <div>
+            <span class="eyebrow">Projeto 2</span>
+            <h3 id="t-restaurante">Restaurante</h3>
+            <p>Design elegante e convidativo, com cardápio demonstrativo ilustrado, seção sobre o restaurante e botão de contato.</p>
+          </div>
+          <span class="tag">Demonstração X PAGE</span>
+        </div>
+        <div class="frame reveal">
+          <div class="frame-bar"><i></i><i></i><i></i><span>restaurante-modelo · demonstração</span></div>
+          <div class="site site-resto">
+            <div class="s-nav">
+              <div class="s-logo"><i>R</i>Restaurante Modelo</div>
+              <div class="s-links"><span>Cardápio</span><span>Sobre</span><span>Contato</span></div>
+              <button class="s-btn sm" type="button" data-demo>Contato</button>
+            </div>
+            <div class="s-hero">
+              <div>
+                <p class="s-kicker">Restaurante · Almoço e jantar</p>
+                <p class="s-title">Sabor que merece uma boa mesa.</p>
+                <p class="s-text">Ingredientes frescos, pratos preparados na hora e um ambiente acolhedor para cada ocasião.</p>
+                <div class="s-actions">
+                  <a class="s-btn" href="#restaurante-cardapio">Ver cardápio</a>
+                  <button class="s-btn ghost" type="button" data-demo>Entrar em contato</button>
+                </div>
+              </div>
+              <div class="s-art"><div class="dish-art"><svg viewBox="0 0 200 200" role="img" aria-label="Ilustração de um prato de massa com molho de tomate e manjericão"><use href="#d-pasta"/></svg></div></div>
+            </div>
+            <div class="s-sec" id="restaurante-cardapio">
+              <p class="s-kicker">Cardápio demonstrativo</p>
+              <p class="s-h">Pratos da casa</p>
+              <div class="dishes">
+                <div class="dish"><div class="pic"><svg viewBox="0 0 200 200" role="img" aria-label="Ilustração de fettuccine ao sugo"><use href="#d-pasta"/></svg></div><div class="dish-body"><p class="dish-name">Fettuccine ao sugo</p><p class="dish-desc">Massa fresca, molho de tomate e manjericão.</p><p class="dish-price">R$ 48</p></div></div>
+                <div class="dish"><div class="pic"><svg viewBox="0 0 200 200" role="img" aria-label="Ilustração de filé grelhado com legumes"><use href="#d-steak"/></svg></div><div class="dish-body"><p class="dish-name">Filé grelhado</p><p class="dish-desc">Acompanha legumes salteados da estação.</p><p class="dish-price">R$ 69</p></div></div>
+                <div class="dish"><div class="pic"><svg viewBox="0 0 200 200" role="img" aria-label="Ilustração de salada de folhas com laranja e tomate"><use href="#d-salad"/></svg></div><div class="dish-body"><p class="dish-name">Salada de folhas</p><p class="dish-desc">Mix de folhas, laranja, tomate e queijo.</p><p class="dish-price">R$ 36</p></div></div>
+                <div class="dish"><div class="pic"><svg viewBox="0 0 200 200" role="img" aria-label="Ilustração de torta de chocolate com frutas vermelhas"><use href="#d-tart"/></svg></div><div class="dish-body"><p class="dish-name">Torta de chocolate</p><p class="dish-desc">Cobertura de frutas vermelhas.</p><p class="dish-price">R$ 24</p></div></div>
+              </div>
+              <p class="s-note">Pratos e valores demonstrativos.</p>
+            </div>
+            <div class="s-sec">
+              <div class="about-resto">
+                <div>
+                  <p class="s-kicker">Sobre o restaurante</p>
+                  <p class="s-h">Um espaço pensado para receber bem.</p>
+                  <p>Nossa cozinha trabalha com ingredientes selecionados e receitas preparadas com cuidado, do almoço ao jantar. Aqui, cada mesa é atendida sem pressa, seja para um encontro rápido ou para uma comemoração.</p>
+                </div>
+                <ul class="facts">
+                  <li>Almoço e jantar todos os dias</li>
+                  <li>Espaço para grupos e comemorações</li>
+                  <li>Opções para diferentes gostos</li>
+                </ul>
+              </div>
+            </div>
+            <div class="s-cta">
+              <p class="s-h">Reserve a sua mesa.</p>
+              <button class="s-btn" type="button" data-demo>Entrar em contato</button>
+            </div>
+            <div class="s-foot"><span>Restaurante Modelo · Conteúdo ilustrativo criado pela X PAGE</span><span>Ter a dom · 11h30 às 23h</span></div>
+          </div>
+        </div>
+      </article>
+
+      <!-- Projeto 3 -->
+      <article class="demo" aria-labelledby="t-loja">
+        <div class="demo-head reveal">
+          <div>
+            <span class="eyebrow">Projeto 3</span>
+            <h3 id="t-loja">Loja de roupas</h3>
+            <p>Visual moderno e comercial, com vitrine de produtos demonstrativos, categorias que filtram a vitrine e botão de contato.</p>
+          </div>
+          <span class="tag">Demonstração X PAGE</span>
+        </div>
+        <div class="frame reveal">
+          <div class="frame-bar"><i></i><i></i><i></i><span>loja-modelo · demonstração</span></div>
+          <div class="site site-shop">
+            <div class="s-announce">Vitrine demonstrativa · peças e preços ilustrativos</div>
+            <div class="s-nav">
+              <div class="s-logo"><i>L</i>Loja Modelo</div>
+              <div class="s-links"><span>Novidades</span><span>Feminino</span><span>Masculino</span><span>Acessórios</span></div>
+              <button class="s-btn sm" type="button" data-demo>Fale com a loja</button>
+            </div>
+            <div class="s-hero">
+              <div>
+                <p class="s-kicker">Nova coleção</p>
+                <p class="s-title">Vista o seu estilo todos os dias.</p>
+                <p class="s-text">Peças versáteis para o dia a dia, com novidades toda semana e atendimento direto com a loja.</p>
+                <div class="s-actions">
+                  <a class="s-btn yellow" href="#loja-vitrine">Ver vitrine</a>
+                  <button class="s-btn ghost" type="button" data-demo>Falar com a loja</button>
+                </div>
+              </div>
+              <div class="s-art">
+                <div class="shop-art" aria-hidden="true">
+                  <div><svg viewBox="0 0 120 120" style="color:#111"><use href="#g-jacket"/></svg></div>
+                  <div><svg viewBox="0 0 120 120" style="color:#ffd23f"><use href="#g-tee"/></svg></div>
+                  <div><svg viewBox="0 0 120 120" style="color:#111"><use href="#g-shoe"/></svg></div>
+                </div>
+              </div>
+            </div>
+            <div class="s-sec" id="loja-vitrine">
+              <p class="s-kicker">Vitrine</p>
+              <p class="s-h">Escolha uma categoria</p>
+              <div class="chips" role="group" aria-label="Categorias da vitrine">
+                <button class="chip" type="button" data-filter="todos" aria-pressed="true">Todos</button>
+                <button class="chip" type="button" data-filter="feminino" aria-pressed="false">Feminino</button>
+                <button class="chip" type="button" data-filter="masculino" aria-pressed="false">Masculino</button>
+                <button class="chip" type="button" data-filter="acessorios" aria-pressed="false">Acessórios</button>
+                <button class="chip" type="button" data-filter="calcados" aria-pressed="false">Calçados</button>
+              </div>
+              <p class="sr-only" id="shop-count" aria-live="polite"></p>
+              <div class="products">
+                <div class="product" data-cat="masculino"><div class="product-img" style="--bgc:#efe3c8"><svg viewBox="0 0 120 120" style="color:#1d1d1d" role="img" aria-label="Camiseta básica"><use href="#g-tee"/></svg></div><div class="product-info"><div><p class="product-name">Camiseta básica</p><p class="product-cat">Masculino</p></div><span class="product-price">R$ 59,90</span></div></div>
+                <div class="product" data-cat="feminino"><div class="product-img" style="--bgc:#f3d6d0"><svg viewBox="0 0 120 120" style="color:#8b2b3a" role="img" aria-label="Vestido midi"><use href="#g-dress"/></svg></div><div class="product-info"><div><p class="product-name">Vestido midi</p><p class="product-cat">Feminino</p></div><span class="product-price">R$ 129,90</span></div></div>
+                <div class="product" data-cat="feminino masculino"><div class="product-img" style="--bgc:#dde6f0"><svg viewBox="0 0 120 120" style="color:#2d4a7a" role="img" aria-label="Calça jeans reta"><use href="#g-jeans"/></svg></div><div class="product-info"><div><p class="product-name">Calça jeans reta</p><p class="product-cat">Unissex</p></div><span class="product-price">R$ 139,90</span></div></div>
+                <div class="product" data-cat="masculino"><div class="product-img" style="--bgc:#e1e4da"><svg viewBox="0 0 120 120" style="color:#3b4a3a" role="img" aria-label="Jaqueta leve"><use href="#g-jacket"/></svg></div><div class="product-info"><div><p class="product-name">Jaqueta leve</p><p class="product-cat">Masculino</p></div><span class="product-price">R$ 189,90</span></div></div>
+                <div class="product" data-cat="calcados"><div class="product-img" style="--bgc:#e6e3dd"><svg viewBox="0 0 120 120" style="color:#222" role="img" aria-label="Tênis casual"><use href="#g-shoe"/></svg></div><div class="product-info"><div><p class="product-name">Tênis casual</p><p class="product-cat">Calçados</p></div><span class="product-price">R$ 219,90</span></div></div>
+                <div class="product" data-cat="feminino acessorios"><div class="product-img" style="--bgc:#f6e7a8"><svg viewBox="0 0 120 120" style="color:#111" role="img" aria-label="Bolsa transversal"><use href="#g-bag"/></svg></div><div class="product-info"><div><p class="product-name">Bolsa transversal</p><p class="product-cat">Acessórios</p></div><span class="product-price">R$ 99,90</span></div></div>
+              </div>
+            </div>
+            <div class="s-cta">
+              <p class="s-h">Dúvidas sobre peças ou tamanhos?</p>
+              <button class="s-btn yellow" type="button" data-demo>Falar com a loja</button>
+            </div>
+            <div class="s-foot"><span>Loja Modelo · Conteúdo ilustrativo criado pela X PAGE</span><span>Seg a sáb · 10h às 20h</span></div>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- Sobre -->
+  <section class="section alt" id="sobre" aria-labelledby="sobre-title">
+    <div class="wrap">
+      <div class="about">
+        <div class="reveal">
+          <span class="eyebrow">Sobre a X PAGE</span>
+          <h2 id="sobre-title">Um site bem feito é o primeiro atendimento da sua empresa.</h2>
+          <p>A X PAGE cria sites profissionais para empresas e negócios que querem se apresentar com clareza e fortalecer sua presença online.</p>
+          <p>Cada projeto parte da identidade do cliente e é construído para funcionar bem em computadores, tablets e celulares, com textos objetivos e navegação simples.</p>
+        </div>
+        <div class="pillars">
+          <div class="pillar reveal"><h3>Profissionalismo</h3><p>Comunicação direta e acabamento cuidadoso em cada detalhe do site.</p></div>
+          <div class="pillar reveal" style="--d:90ms"><h3>Qualidade</h3><p>Design limpo, código organizado e páginas leves, pensadas para carregar rápido.</p></div>
+          <div class="pillar reveal" style="--d:180ms"><h3>Compromisso</h3><p>Cada projeto recebe atenção individual, do primeiro contato até a publicação.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contato -->
+  <section class="section contact" id="contato" aria-labelledby="contato-title">
+    <div class="wrap">
+      <div class="contact-head reveal">
+        <span class="eyebrow">Contato</span>
+        <h2 id="contato-title">Vamos conversar sobre o seu projeto.</h2>
+        <p>Fale com a X PAGE pelo WhatsApp ou pelo Instagram e conte o que o seu negócio precisa.</p>
+        <div class="actions">
+          <a class="btn btn-primary btn-quote" href="https://wa.me/5512992156355?text=Ol%C3%A1%21%20Vim%20pelo%20site%20da%20X%20PAGE%20e%20gostaria%20de%20solicitar%20um%20or%C3%A7amento." target="_blank" rel="noopener noreferrer"><svg class="ico" aria-hidden="true"><use href="#i-chat"/></svg>Solicitar orçamento <svg class="ico arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        </div>
+      </div>
+      <div class="contact-grid">
+        <div class="contact-card reveal">
+          <div class="icon-tile"><svg aria-hidden="true"><use href="#i-insta"/></svg></div>
+          <h3>Instagram</h3>
+          <p class="value" id="ig-handle">@xpage.ofc</p>
+          <p class="hint">Veja o perfil oficial e envie uma mensagem direta.</p>
+          <div class="contact-actions">
+            <a class="btn btn-primary btn-ig" id="ig-btn" href="https://www.instagram.com/xpage.ofc/" target="_blank" rel="noopener noreferrer"><svg class="ico" aria-hidden="true"><use href="#i-insta"/></svg>Fale pelo Instagram</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot">
+      <a class="brand" href="#inicio" aria-label="X PAGE, voltar ao início"><svg aria-hidden="true"><use href="#logo"/></svg><span>X PAGE</span></a>
+      <nav class="foot-links" aria-label="Rodapé">
+        <a href="#servicos">Serviços</a>
+        <a href="#portfolio">Portfólio</a>
+        <a href="#sobre">Sobre</a>
+        <a href="https://www.instagram.com/xpage.ofc/" target="_blank" rel="noopener noreferrer">Instagram</a>
+      </nav>
+    </div>
+    <div class="foot foot-note">
+      <p>© 2026 X PAGE. Criação de sites profissionais.</p>
+      <p>As demonstrações do portfólio são projetos ilustrativos.</p>
+    </div>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Organization","name":"X PAGE","description":"Criação de sites profissionais para empresas e negócios.","sameAs":["https://www.instagram.com/xpage.ofc/"]}
+</script>
+
+<script>
+(function () {
+  var d = document;
+  var reduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+
+  /* Menu móvel */
+  var nav = d.getElementById('nav'), menuBtn = d.getElementById('menu-btn');
+  function setMenu(open) {
+    nav.classList.toggle('open', open);
+    menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    menuBtn.setAttribute('aria-label', open ? 'Fechar menu' : 'Abrir menu');
+  }
+  menuBtn.addEventListener('click', function () { setMenu(!nav.classList.contains('open')); });
+  d.addEventListener('keydown', function (e) { if (e.key === 'Escape') setMenu(false); });
+
+  /* Navegação interna suave */
+  [].forEach.call(d.querySelectorAll('a[href^="#"]'), function (a) {
+    a.addEventListener('click', function (e) {
+      var id = a.getAttribute('href').slice(1), t = id && d.getElementById(id);
+      if (!t) return;
+      e.preventDefault();
+      setMenu(false);
+      t.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+    });
+  });
+
+  if (!('IntersectionObserver' in window)) return;
+
+  /* Cabeçalho ganha borda ao rolar */
+  var header = d.querySelector('.site-header'), sentinel = d.getElementById('top-sentinel');
+  new IntersectionObserver(function (es) {
+    header.classList.toggle('scrolled', !es[0].isIntersecting);
+  }).observe(sentinel);
+
+  /* Item do menu da seção visível */
+  var links = {};
+  [].forEach.call(nav.querySelectorAll('a[href^="#"]'), function (a) { links[a.getAttribute('href').slice(1)] = a; });
+  var spy = new IntersectionObserver(function (es) {
+    es.forEach(function (e) {
+      var a = links[e.target.id];
+      if (!a) return;
+      if (e.isIntersecting) {
+        Object.keys(links).forEach(function (k) { links[k].removeAttribute('aria-current'); });
+        a.setAttribute('aria-current', 'true');
+      }
+    });
+  }, { rootMargin: '-40% 0px -55% 0px' });
+  ['servicos', 'portfolio', 'sobre', 'contato'].forEach(function (id) { var s = d.getElementById(id); if (s) spy.observe(s); });
+
+  /* Entrada suave das seções */
+  if (!reduce) {
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        if (e.isIntersecting) { e.target.classList.remove('pre'); io.unobserve(e.target); }
+      });
+    }, { threshold: 0.1, rootMargin: '0px 0px -6% 0px' });
+    var vh = window.innerHeight || d.documentElement.clientHeight;
+    [].forEach.call(d.querySelectorAll('.reveal'), function (el) {
+      if (el.getBoundingClientRect().top > vh) { el.classList.add('pre'); io.observe(el); }
+    });
+  }
+})();
+
+(function () {
+  var d = document;
+
+  /* Animação discreta no botão do Instagram */
+  [].forEach.call(d.querySelectorAll('.btn-ig, .btn-quote'), function (ig) {
+    ig.addEventListener('click', function () {
+      ig.classList.remove('pulse'); void ig.offsetWidth; ig.classList.add('pulse');
+    });
+    ig.addEventListener('animationend', function () { ig.classList.remove('pulse'); });
+  });
+
+  /* Botões das demonstrações */
+  var toast = d.getElementById('toast'), tt;
+  [].forEach.call(d.querySelectorAll('[data-demo]'), function (b) {
+    b.addEventListener('click', function () {
+      toast.textContent = 'Botão ilustrativo: esta é uma demonstração da X PAGE.';
+      toast.classList.add('show'); clearTimeout(tt);
+      tt = setTimeout(function () { toast.classList.remove('show'); }, 2600);
+    });
+  });
+
+  /* Filtro da vitrine da loja */
+  var chips = d.querySelectorAll('.chip'), prods = d.querySelectorAll('.product'), count = d.getElementById('shop-count');
+  [].forEach.call(chips, function (c) {
+    c.addEventListener('click', function () {
+      var f = c.getAttribute('data-filter'), n = 0;
+      [].forEach.call(chips, function (x) { x.setAttribute('aria-pressed', x === c ? 'true' : 'false'); });
+      [].forEach.call(prods, function (p) {
+        var show = f === 'todos' || (' ' + p.getAttribute('data-cat') + ' ').indexOf(' ' + f + ' ') > -1;
+        p.hidden = !show; if (show) n++;
+      });
+      count.textContent = n + (n === 1 ? ' peça exibida' : ' peças exibidas');
+    });
+  });
+})();
+</script>
+</body>
+</html>
